@@ -1,0 +1,17 @@
+// ============================================================
+// _footer.scss - PIÈ DI PAGINA
+// ============================================================
+
+@use '../abstracts/variabili' as *;
+
+.footer {
+  border-top: 1px solid $bordo;
+  padding: 1.5rem 0;
+  text-align: center;
+
+  p {
+    color: $testo-secondario;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+}

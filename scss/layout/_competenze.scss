@@ -1,0 +1,32 @@
+// ============================================================
+// _competenze.scss - SEZIONE COMPETENZE
+// ============================================================
+// Layout: CSS GRID
+// "repeat(auto-fit, minmax(260px, 1fr))" significa:
+//   crea quante colonne ci stanno, ognuna larga almeno 260px;
+//   se avanza spazio, dividilo in parti uguali (1fr).
+// Risultato: 1 colonna su smartphone, 2 su tablet, 3 su desktop,
+// senza scrivere nessuna media query.
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.griglia-competenze {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gruppo-competenze {
+  background-color: $bianco;
+  border: 1px solid $bordo;
+  border-radius: $raggio;
+  box-shadow: $ombra;
+  padding: 1.5rem;
+  @include sollevamento;
+
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+}

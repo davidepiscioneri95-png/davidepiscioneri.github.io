@@ -1,0 +1,56 @@
+// ============================================================
+// _sezioni.scss - STILE COMUNE DI TUTTE LE SEZIONI
+// ============================================================
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.sezione {
+  padding: $spazio-sezione 0;
+
+  // Variante con sfondo azzurrino sfumato
+  &--chiara {
+    background: $sfumatura-chiara;
+  }
+}
+
+// Titolo di ogni sezione con una lineetta sfumata sotto
+.titolo-sezione {
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    border-radius: $raggio-pillola;
+    background: $sfumatura-azzurra;
+  }
+}
+
+// Sezione finale "Contattami": contenuto centrato con FLEXBOX in colonna
+.cta {
+  background: $sfumatura-chiara;
+  text-align: center;
+
+  .container {
+    @include flex-centro(column);
+    gap: 1rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  p {
+    color: $testo-secondario;
+    max-width: 550px;
+    margin: 0 0 0.5rem;
+  }
+}

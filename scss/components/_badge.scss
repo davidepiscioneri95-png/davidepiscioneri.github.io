@@ -1,0 +1,35 @@
+// ============================================================
+// _badge.scss - ETICHETTE ARROTONDATE (competenze, tecnologie)
+// ============================================================
+
+
+@use '../abstracts/variabili' as *;
+
+.lista-badge {
+  display: flex;
+  flex-wrap: wrap;       
+  gap: 0.5rem;           
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    background-color: $azzurro-chiaro;
+    color: $azzurro-scuro;
+    padding: 0.35rem 0.9rem;
+    border-radius: $raggio-pillola;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  // Variante più piccola (usata nelle schede dei progetti)
+  
+  &--piccola {
+    margin-bottom: 1.25rem;
+
+    li {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+    }
+  }
+}

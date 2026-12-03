@@ -1,0 +1,478 @@
+
+/* ---------- base/_base.scss ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  color: #1f2a37;
+  background-color: #ffffff;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: #2a8bc0;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+a:hover {
+  color: #6ec1e4;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- components/_bottoni.scss ---------- */
+.btn-azzurro, .btn-contorno {
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.btn-azzurro:hover, .btn-contorno:hover {
+  transform: translateY(-2px);
+}
+
+.btn-azzurro {
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+  color: #ffffff;
+  border: none;
+}
+.btn-azzurro:hover, .btn-azzurro:focus {
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(42, 139, 192, 0.18);
+}
+
+.btn-contorno {
+  background: transparent;
+  color: #2a8bc0;
+  border: 2px solid #6ec1e4;
+}
+.btn-contorno:hover, .btn-contorno:focus {
+  background-color: #f0f9ff;
+  color: #2a8bc0;
+  border-color: #2a8bc0;
+}
+
+/* ---------- components/_navbar.scss ---------- */
+.navbar-principale {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e3edf4;
+  padding: 0.8rem 0;
+}
+.navbar-principale .navbar-brand {
+  font-weight: 700;
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.navbar-principale .nav-link {
+  color: #1f2a37;
+  font-weight: 500;
+  position: relative;
+}
+.navbar-principale .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.navbar-principale .nav-link:hover {
+  color: #2a8bc0;
+}
+.navbar-principale .nav-link:hover::after {
+  transform: scaleX(1);
+}
+.navbar-principale .navbar-toggler {
+  border: none;
+}
+.navbar-principale .navbar-toggler:focus {
+  box-shadow: none;
+}
+.navbar-principale .navbar-collapse {
+  padding-top: 0.5rem;
+}
+.navbar-principale .navbar-collapse .btn-azzurro {
+  margin: 0.5rem 0;
+}
+@media (min-width: 992px) {
+  .navbar-principale .navbar-collapse {
+    padding-top: 0;
+  }
+  .navbar-principale .navbar-collapse .btn-azzurro {
+    margin: 0;
+  }
+}
+
+/* ---------- components/_badge.scss ---------- */
+.lista-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lista-badge li {
+  background-color: #dbeefa;
+  color: #2a8bc0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.lista-badge--piccola {
+  margin-bottom: 1.25rem;
+}
+.lista-badge--piccola li {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.7rem;
+}
+
+/* ---------- components/_card-progetto.scss ---------- */
+.card-progetto {
+  border: 1px solid #e3edf4;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 20px rgba(42, 139, 192, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-progetto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(42, 139, 192, 0.18);
+}
+.card-progetto .card-img-top {
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeefa 100%);
+}
+.card-progetto .card-body {
+  padding: 1.5rem;
+}
+.card-progetto .card-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.card-progetto .card-text {
+  color: #64748b;
+}
+.card-progetto__link {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e3edf4;
+}
+.card-progetto__link a {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------- components/_form.scss ---------- */
+.form-contatti {
+  background-color: #ffffff;
+  border: 1px solid #e3edf4;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(42, 139, 192, 0.08);
+  padding: 2rem;
+}
+.form-contatti .form-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1f2a37;
+}
+.form-contatti .form-control {
+  border: 1px solid #e3edf4;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  background-color: #f0f9ff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.form-contatti .form-control:focus {
+  background-color: #ffffff;
+  border-color: #6ec1e4;
+  box-shadow: 0 0 0 4px rgba(110, 193, 228, 0.2);
+}
+.form-contatti .form-check-input:checked {
+  background-color: #2a8bc0;
+  border-color: #2a8bc0;
+}
+.form-contatti .form-check-label {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* ---------- layout/_sezioni.scss ---------- */
+.sezione {
+  padding: 5rem 0;
+}
+.sezione--chiara {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeefa 100%);
+}
+
+.titolo-sezione {
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.titolo-sezione::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+}
+
+.cta {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeefa 100%);
+  text-align: center;
+}
+.cta .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.cta h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+.cta p {
+  color: #64748b;
+  max-width: 550px;
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- layout/_hero.scss ---------- */
+.hero {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeefa 100%);
+  padding: 4rem 0;
+}
+.hero__contenuto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  text-align: center;
+}
+@media (min-width: 992px) {
+  .hero__contenuto {
+    flex-direction: row;
+    text-align: left;
+    gap: 4rem;
+    min-height: 70vh;
+  }
+}
+.hero__foto {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 6px solid #ffffff;
+  box-shadow: 0 10px 30px rgba(42, 139, 192, 0.18);
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+}
+@media (min-width: 992px) {
+  .hero__foto {
+    width: 300px;
+    height: 300px;
+  }
+}
+.hero__testo {
+  max-width: 620px;
+}
+.hero__testo h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+@media (min-width: 992px) {
+  .hero__testo h1 {
+    font-size: 3.5rem;
+  }
+}
+.hero__testo p {
+  color: #64748b;
+}
+.hero__saluto {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+.hero__ruolo {
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+@media (min-width: 992px) {
+  .hero__pulsanti {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- layout/_timeline.scss ---------- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid #dbeefa;
+}
+
+.voce-timeline {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #e3edf4;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(42, 139, 192, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.voce-timeline:last-child {
+  margin-bottom: 0;
+}
+.voce-timeline::before {
+  content: "";
+  position: absolute;
+  left: calc(-2rem - 8px);
+  top: 1.8rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6ec1e4 0%, #2a8bc0 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #dbeefa;
+}
+.voce-timeline__intestazione {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.voce-timeline__intestazione h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.voce-timeline__luogo {
+  color: #64748b;
+  margin: 0;
+}
+.voce-timeline__periodo {
+  background-color: #f0f9ff;
+  color: #2a8bc0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  margin: 0;
+  white-space: nowrap;
+}
+.voce-timeline ul,
+.voce-timeline > p {
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+/* ---------- layout/_competenze.scss ---------- */
+.griglia-competenze {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gruppo-competenze {
+  background-color: #ffffff;
+  border: 1px solid #e3edf4;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(42, 139, 192, 0.08);
+  padding: 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.gruppo-competenze:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(42, 139, 192, 0.18);
+}
+.gruppo-competenze h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- layout/_footer.scss ---------- */
+.footer {
+  border-top: 1px solid #e3edf4;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+.footer p {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---------- pages/_contatti.scss ---------- */
+.pagina-contatti {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeefa 100%);
+  padding: 4rem 0 5rem;
+  min-height: calc(100vh - 140px);
+}
+.pagina-contatti__intro {
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+.altri-contatti {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.altri-contatti li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e3edf4;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+}
+.altri-contatti__etichetta {
+  font-weight: 600;
+  min-width: 80px;
+  color: #1f2a37;
+}
+.altri-contatti a {
+  word-break: break-all;
+}

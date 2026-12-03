@@ -1,0 +1,39 @@
+// ============================================================
+// style.scss - FILE PRINCIPALE SASS
+// ============================================================
+// Questo file non contiene stile: raccoglie tutti i "partial"
+// (i file che iniziano con _ ) e li unisce in un unico CSS.
+//
+// Struttura delle cartelle:
+//   abstracts/  -> variabili e mixin (non generano CSS da soli)
+//   base/       -> regole generali (body, titoli, link)
+//   components/ -> pezzi riutilizzabili (pulsanti, menu, schede...)
+//   layout/     -> grandi blocchi della pagina (sezioni, hero, footer)
+//   pages/      -> stile specifico di una sola pagina
+//
+// COME COMPILARE (trasformare SASS in CSS):
+//   da terminale, nella cartella del progetto:
+//     npx sass scss/style.scss css/style.css --watch
+//   oppure in VS Code con l'estensione "Live Sass Compiler".
+//   "--watch" ricompila da solo ogni volta che salvi.
+// ============================================================
+
+// Base
+@use 'base/base';
+
+// Componenti
+@use 'components/bottoni';
+@use 'components/navbar';
+@use 'components/badge';
+@use 'components/card-progetto';
+@use 'components/form';
+
+// Layout
+@use 'layout/sezioni';
+@use 'layout/hero';
+@use 'layout/timeline';
+@use 'layout/competenze';
+@use 'layout/footer';
+
+// Pagine
+@use 'pages/contatti';

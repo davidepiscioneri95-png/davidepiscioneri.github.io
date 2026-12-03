@@ -1,0 +1,45 @@
+// ============================================================
+// _form.scss - FORM DI CONTATTO
+// ============================================================
+
+
+@use '../abstracts/variabili' as *;
+
+.form-contatti {
+  background-color: $bianco;
+  border: 1px solid $bordo;
+  border-radius: $raggio;
+  box-shadow: $ombra;
+  padding: 2rem;
+
+  .form-label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: $testo;
+  }
+
+  .form-control {
+    border: 1px solid $bordo;
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    background-color: $azzurro-chiarissimo;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+
+    // Quando l'utente clicca nel campo
+    &:focus {
+      background-color: $bianco;
+      border-color: $azzurro;
+      box-shadow: 0 0 0 4px rgba(110, 193, 228, 0.2);
+    }
+  }
+
+  .form-check-input:checked {
+    background-color: $azzurro-scuro;
+    border-color: $azzurro-scuro;
+  }
+
+  .form-check-label {
+    font-size: 0.9rem;
+    color: $testo-secondario;
+  }
+}

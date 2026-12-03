@@ -1,0 +1,87 @@
+// ============================================================
+// _hero.scss - SEZIONE INIZIALE "CHI SONO"
+// ============================================================
+// Layout: FLEXBOX
+//   - su mobile: foto sopra, testo sotto, tutto centrato (column)
+//   - su desktop: foto a sinistra, testo a destra (row)
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.hero {
+  background: $sfumatura-chiara;
+  padding: 4rem 0;
+
+  // In SASS "&__contenuto" diventa ".hero__contenuto"
+  &__contenuto {
+    display: flex;
+    flex-direction: column;     // mobile: uno sotto l'altro
+    align-items: center;
+    gap: 2.5rem;
+    text-align: center;
+
+    @include da($bp-lg) {
+      flex-direction: row;      // desktop: affiancati
+      text-align: left;
+      gap: 4rem;
+      min-height: 70vh;
+    }
+  }
+
+  &__foto {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;             // la foto non si rimpicciolisce
+    border: 6px solid $bianco;
+    box-shadow: $ombra-hover;
+    background: $sfumatura-azzurra;   // colore di riserva se la foto manca
+
+    @include da($bp-lg) {
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  &__testo {
+    max-width: 620px;
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.25rem;
+
+      @include da($bp-lg) {
+        font-size: 3.5rem;
+      }
+    }
+
+    p {
+      color: $testo-secondario;
+    }
+  }
+
+  &__saluto {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  &__ruolo {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    @include testo-sfumato;
+  }
+
+  // Pulsanti in FLEXBOX: affiancati e vanno a capo su schermi stretti
+  &__pulsanti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.75rem;
+
+    @include da($bp-lg) {
+      justify-content: flex-start;
+    }
+  }
+}

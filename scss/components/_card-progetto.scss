@@ -1,0 +1,48 @@
+// ============================================================
+// _card-progetto.scss - SCHEDE DEI PROGETTI
+// ============================================================
+
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.card-progetto {
+  border: 1px solid $bordo;
+  border-radius: $raggio;
+  overflow: hidden;            
+  background-color: $bianco;
+  box-shadow: $ombra;
+  @include sollevamento;       
+
+  .card-img-top {
+    aspect-ratio: 16 / 10;     
+    object-fit: cover;         
+    background: $sfumatura-chiara;   
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    color: $testo-secondario;
+  }
+
+  // Link in fondo alla scheda: FLEXBOX in riga
+  &__link {
+    display: flex;
+    gap: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid $bordo;
+
+    a {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  }
+}

@@ -1,0 +1,79 @@
+// ============================================================
+// _timeline.scss - ESPERIENZE E FORMAZIONE
+// ============================================================
+// Una linea verticale sfumata a sinistra con un pallino per ogni voce.
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid $azzurro-chiaro;
+}
+
+.voce-timeline {
+  position: relative;
+  background-color: $bianco;
+  border: 1px solid $bordo;
+  border-radius: $raggio;
+  box-shadow: $ombra;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // Il pallino sfumato sulla linea
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 8px);    
+    top: 1.8rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $sfumatura-azzurra;
+    border: 3px solid $bianco;
+    box-shadow: 0 0 0 2px $azzurro-chiaro;
+  }
+
+  // Intestazione in FLEXBOX: titolo a sinistra, periodo a destra.
+  // flex-wrap: su schermi stretti il periodo va sotto il titolo.
+  &__intestazione {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+  }
+
+  &__luogo {
+    color: $testo-secondario;
+    margin: 0;
+  }
+
+  &__periodo {
+    background-color: $azzurro-chiarissimo;
+    color: $azzurro-scuro;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.8rem;
+    border-radius: $raggio-pillola;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  ul,
+  > p {
+    color: $testo-secondario;
+    margin-bottom: 0;
+  }
+}

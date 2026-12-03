@@ -1,0 +1,45 @@
+// ============================================================
+// _bottoni.scss - PULSANTI
+// ============================================================
+
+
+@use '../abstracts/variabili' as *;
+
+// Regole comuni a tutti i nostri pulsanti
+%btn-base {
+  border-radius: $raggio-pillola;
+  padding: 0.6rem 1.6rem;
+  font-weight: $peso-titoli;
+  transition: transform $transizione, box-shadow $transizione, background-color $transizione;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-azzurro {
+  @extend %btn-base;   
+  background: $sfumatura-azzurra;
+  color: $bianco;
+  border: none;
+
+  &:hover,
+  &:focus {
+    color: $bianco;
+    box-shadow: $ombra-hover;
+  }
+}
+
+.btn-contorno {
+  @extend %btn-base;
+  background: transparent;
+  color: $azzurro-scuro;
+  border: 2px solid $azzurro;
+
+  &:hover,
+  &:focus {
+    background-color: $azzurro-chiarissimo;
+    color: $azzurro-scuro;
+    border-color: $azzurro-scuro;
+  }
+}

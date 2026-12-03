@@ -1,0 +1,50 @@
+// ============================================================
+// _contatti.scss - STILE DELLA PAGINA contatti.html
+// ============================================================
+// Le due colonne (testo + form) sono fatte con il GRID SYSTEM
+// di Bootstrap nell'HTML. Qui c'è solo l'aspetto.
+
+@use '../abstracts/variabili' as *;
+@use '../abstracts/mixin' as *;
+
+.pagina-contatti {
+  background: $sfumatura-chiara;
+  padding: 4rem 0 $spazio-sezione;
+  // La sezione riempie lo schermo, così il footer resta in basso
+  min-height: calc(100vh - 140px);
+
+  &__intro {
+    color: $testo-secondario;
+    margin-bottom: 2rem;
+  }
+}
+
+// Elenco degli altri contatti: ogni riga in FLEXBOX (etichetta + link)
+.altri-contatti {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: $bianco;
+    border: 1px solid $bordo;
+    border-radius: $raggio;
+    padding: 0.9rem 1.2rem;
+  }
+
+  &__etichetta {
+    font-weight: 600;
+    min-width: 80px;
+    color: $testo;
+  }
+
+  a {
+    word-break: break-all;    // gli indirizzi lunghi vanno a capo su mobile
+  }
+}

@@ -1,0 +1,41 @@
+// ============================================================
+// _mixin.scss - "RICETTE" DI STILE RIUTILIZZABILI
+// ============================================================
+
+
+@use 'variabili' as *;
+
+// Responsive: applica le regole solo da una certa larghezza in su
+
+@mixin da($larghezza) {
+  @media (min-width: $larghezza) {
+    @content;   
+  }
+}
+
+// Flexbox: centra il contenuto in orizzontale e verticale
+
+@mixin flex-centro($direzione: row) {
+  display: flex;
+  flex-direction: $direzione;
+  align-items: center;
+  justify-content: center;
+}
+
+// Testo colorato con la sfumatura azzurra
+@mixin testo-sfumato {
+  background: $sfumatura-azzurra;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// Effetto "si solleva" al passaggio del mouse
+@mixin sollevamento {
+  transition: transform $transizione, box-shadow $transizione;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $ombra-hover;
+  }
+}

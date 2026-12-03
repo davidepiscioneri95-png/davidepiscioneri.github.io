@@ -1,0 +1,39 @@
+// ============================================================
+// _variabili.scss - TUTTI I VALORI RICORRENTI DEL SITO
+// ============================================================
+// Cambiando un valore qui, cambia in tutto il sito.
+
+// ---------- Colori: palette azzurra ----------
+$azzurro-chiarissimo: #f0f9ff;   // sfondi molto leggeri
+$azzurro-chiaro:      #dbeefa;   // sfondi delle sezioni, badge
+$azzurro:             #6ec1e4;   // colore principale
+$azzurro-scuro:       #2a8bc0;   // testi in evidenza, hover
+
+// ---------- Colori: neutri ----------
+$bianco:            #ffffff;
+$testo:             #1f2a37;     // testo principale (quasi nero)
+$testo-secondario:  #64748b;     // testo meno importante (grigio)
+$bordo:             #e3edf4;     // linee sottili
+
+// ---------- Sfumature (gradienti) ----------
+// Sfumatura leggera per gli sfondi
+$sfumatura-chiara: linear-gradient(135deg, $azzurro-chiarissimo 0%, $azzurro-chiaro 100%);
+// Sfumatura intensa per i pulsanti e i dettagli
+$sfumatura-azzurra: linear-gradient(135deg, $azzurro 0%, $azzurro-scuro 100%);
+
+// ---------- Tipografia ----------
+$font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$peso-normale: 400;
+$peso-titoli: 600;
+
+// ---------- Forme e spazi ----------
+$raggio: 12px;                   // angoli arrotondati
+$raggio-pillola: 999px;          // angoli completamente tondi
+$spazio-sezione: 5rem;           // spazio sopra/sotto ogni sezione
+$ombra: 0 4px 20px rgba(42, 139, 192, 0.08);
+$ombra-hover: 0 10px 30px rgba(42, 139, 192, 0.18);
+$transizione: 0.25s ease;
+
+// ---------- Breakpoint (uguali a quelli di Bootstrap) ----------
+$bp-md: 768px;    // tablet
+$bp-lg: 992px;    // desktop

@@ -1,0 +1,40 @@
+// ============================================================
+// _base.scss - REGOLE GENERALI DELLA PAGINA
+// ============================================================
+
+@use '../abstracts/variabili' as *;
+
+// Scorrimento morbido quando si clicca un link del menu.
+// scroll-padding-top evita che il menu sticky copra il titolo della sezione.
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: $font-base;
+  font-weight: $peso-normale;
+  color: $testo;
+  background-color: $bianco;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-weight: $peso-titoli;
+  line-height: 1.25;
+}
+
+a {
+  color: $azzurro-scuro;
+  text-decoration: none;
+  transition: color $transizione;
+
+  &:hover {
+    color: $azzurro;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
